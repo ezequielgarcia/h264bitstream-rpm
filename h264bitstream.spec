@@ -17,13 +17,21 @@
 
 Name:           h264bitstream
 Version:        0.2.0
-Release:        3.0
+Release:        4.0%{?dist}
 Summary:        Library for reading/writing of H.264 video
 License:        LGPL-2.1
 Group:          Productivity/Multimedia/Video/Editors and Convertors
 Url:            https://github.com/ezequielgarcia/h264bitstream
 Source0:        https://github.com/ezequielgarcia/h264bitstream/archive/6d76b934f9d4b38a2c055c0331308a31462817a9.zip
 BuildRoot:      %{_tmppath}/%{name}-%{version}-build
+BuildRequires:  gcc
+BuildRequires:  make
+BuildRequires:  autoconf
+BuildRequires:  automake
+BuildRequires:  unzip
+
+# libh264bitstream.pc links through the .la, and Fedora deletes .la files by default
+%global __brp_remove_la_files %nil
 
 %description
 libh264bitstream provides a complete set of functions to read and write video bitstreams
@@ -71,6 +79,10 @@ make %{?_smp_mflags}
 %{_includedir}/h264bitstream/*.h
 
 %changelog
+* Thu Dec 17 2026 ezequiel@vanguardiasur.com.ar
+- Bump 0.2.0-4.0
+- Build on Fedora 45: list the toolchain in BuildRequires, keep the .la file
+- Add the dist tag to Release
 * Mon May 30 2022 ezequiel@vanguardiasur.com.ar
 - Bump 0.2.0-3.0
 - Checkout 6d76b934f9d4b38a2c055c0331308a31462817a9 from my fork, which has some fixes.
