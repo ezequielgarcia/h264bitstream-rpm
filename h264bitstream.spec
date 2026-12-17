@@ -17,7 +17,7 @@
 
 Name:           h264bitstream
 Version:        0.2.0
-Release:        4.0%{?dist}
+Release:        4.1%{?dist}
 Summary:        Library for reading/writing of H.264 video
 License:        LGPL-2.1
 Group:          Productivity/Multimedia/Video/Editors and Convertors
@@ -60,6 +60,9 @@ make %{?_smp_mflags}
 
 %install
 %make_install
+# The .pc copies the build's LDFLAGS into Libs, which on Fedora includes
+# -specs= files that only exist with redhat-rpm-config installed
+sed -i 's|^Libs:.*|Libs: -L${libdir} -lh264bitstream|' %{buildroot}%{_libdir}/pkgconfig/libh264bitstream.pc
 
 %post -p /sbin/ldconfig
 
@@ -79,6 +82,9 @@ make %{?_smp_mflags}
 %{_includedir}/h264bitstream/*.h
 
 %changelog
+* Thu Dec 17 2026 ezequiel@vanguardiasur.com.ar
+- Bump 0.2.0-4.1
+- Do not leak the build's linker flags into libh264bitstream.pc
 * Thu Dec 17 2026 ezequiel@vanguardiasur.com.ar
 - Bump 0.2.0-4.0
 - Build on Fedora 45: list the toolchain in BuildRequires, keep the .la file
